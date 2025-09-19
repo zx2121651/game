@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1iheyw7c6wsu"]
+
+[ext_resource type="Script" path="res://items/arrow.gd" id="1_mqd3a"]
+[ext_resource type="Texture2D" uid="uid://c6h7w5p4ccvab" path="res://icon.svg" id="2_e7qwo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gdkeg"]
+size = Vector2(32, 10)
+
+[node name="Arrow" type="Area2D"]
+script = ExtResource("1_mqd3a")
+collision_layer = 16 # 使用 "items" 物理层
+collision_mask = 5 # 碰撞检测 "world" 和 "enemies"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.1)
+texture = ExtResource("2_e7qwo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gdkeg")

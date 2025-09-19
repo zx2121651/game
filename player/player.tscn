@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgrc5h44f2e6x"]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_a7ywn"]
+[ext_resource type="Texture2D" uid="uid://c6h7w5p4ccvab" path="res://icon.svg" id="2_y5jco"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_74dhp"]
+radius = 24.0
+height = 64.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_a7ywn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_y5jco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_74dhp")
+
+[node name="WallDetector" type="RayCast2D" parent="."]
+target_position = Vector2(40, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

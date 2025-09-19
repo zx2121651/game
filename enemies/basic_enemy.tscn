@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dknlq80j5k2g5"]
+
+[ext_resource type="Script" path="res://enemies/basic_enemy.gd" id="1_4m1wc"]
+[ext_resource type="Texture2D" uid="uid://c6h7w5p4ccvab" path="res://icon.svg" id="2_oay5d"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j7kpn"]
+radius = 24.0
+height = 64.0
+
+[node name="BasicEnemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4 # "enemies" layer
+collision_mask = 1 # Collide with "world"
+script = ExtResource("1_4m1wc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.3, 1, 0.4, 1)
+texture = ExtResource("2_oay5d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_j7kpn")
+
+[node name="WallDetector" type="RayCast2D" parent="."]
+target_position = Vector2(35, 0)
+collision_mask = 1 # Detect "world" layer
+
+[node name="LedgeDetector" type="RayCast2D" parent="."]
+position = Vector2(35, 0)
+target_position = Vector2(0, 40)
+collision_mask = 1 # Detect "world" layer

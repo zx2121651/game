@@ -1,0 +1,14 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://dpsa45nadj6n2"]
+
+[ext_resource type="Texture2D" uid="uid://c6h7w5p4ccvab" path="res://icon.svg" id="1_4jgtv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w183v"]
+texture = ExtResource("1_4jgtv")
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_w183v")

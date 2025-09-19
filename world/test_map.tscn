@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://bds8kwj2w5qke"]
+
+[ext_resource type="PackedScene" uid="uid://cgrc5h44f2e6x" path="res://player/player.tscn" id="1_4w72r"]
+[ext_resource type="TileSet" uid="uid://dpsa45nadj6n2" path="res://world/test_tileset.tres" id="1_qdk2w"]
+[ext_resource type="PackedScene" uid="uid://bdoqj6i7s3wqv" path="res://world/door.tscn" id="3_6j1e1"]
+[ext_resource type="PackedScene" uid="uid://cxnm8o4keybjd" path="res://world/pressure_plate.tscn" id="4_5k0h4"]
+[ext_resource type="PackedScene" uid="uid://dknlq80j5k2g5" path="res://enemies/basic_enemy.tscn" id="5_abcde"]
+[ext_resource type="PackedScene" uid="uid://djkcybbufevyi" path="res://ui/game_ui.tscn" id="6_fghij"]
+[ext_resource type="Script" path="res://world/test_map.gd" id="7_abcde"]
+[ext_resource type="Script" path="res://world/weather_controller.gd" id="8_ghij"]
+
+[sub_resource type="TileMap" id="TileMap_ffjtp"]
+tile_set = ExtResource("1_qdk2w")
+format = 2
+layer_0/name = "Ground"
+layer_0/tile_data = PackedInt32Array(196608, 0, 0, 262144, 0, 0, 327680, 0, 0, 393216, 0, 0, 458752, 0, 0, 524288, 0, 0, 458753, 0, 0, 458754, 0, 0, 458755, 0, 0)
+
+[node name="TestMap" type="Node2D"]
+script = ExtResource("7_abcde")
+
+[node name="WeatherController" type="Node" parent="."]
+script = ExtResource("8_ghij")
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(0, 200)
+tile_set = ExtResource("1_qdk2w")
+format = 2
+layer_0/name = "Ground"
+layer_0/tile_data = PackedInt32Array(196608, 0, 0, 262144, 0, 0, 327680, 0, 0, 393216, 0, 0, 458752, 0, 0, 524288, 0, 0, 524289, 0, 0, 458756, 0, 0, 393220, 0, 0, 327684, 0, 0, 262148, 0, 0)
+
+[node name="Player" parent="." instance=ExtResource("1_4w72r")]
+position = Vector2(200, 100)
+
+[node name="Door" parent="." instance=ExtResource("3_6j1e1")]
+position = Vector2(512, 272)
+
+[node name="PressurePlate" parent="." instance=ExtResource("4_5k0h4")]
+position = Vector2(320, 364)
+
+[node name="BasicEnemy" parent="." instance=ExtResource("5_abcde")]
+position = Vector2(400, 300)
+
+[node name="GameUI" parent="." instance=ExtResource("6_fghij")]
+
+[connection signal="pressed" from="PressurePlate" to="Door" method="open"]
