@@ -8,12 +8,16 @@
 [ext_resource type="PackedScene" uid="uid://djkcybbufevyi" path="res://ui/game_ui.tscn" id="6_fghij"]
 [ext_resource type="Script" path="res://world/test_map.gd" id="7_abcde"]
 [ext_resource type="Script" path="res://world/weather_controller.gd" id="8_ghij"]
+[ext_resource type="PackedScene" uid="uid://cwsy7u5vjytk5" path="res://items/shrinking_hat.tscn" id="9_pqrst"]
 
 [sub_resource type="TileMap" id="TileMap_ffjtp"]
 tile_set = ExtResource("1_qdk2w")
 format = 2
 layer_0/name = "Ground"
 layer_0/tile_data = PackedInt32Array(196608, 0, 0, 262144, 0, 0, 327680, 0, 0, 393216, 0, 0, 458752, 0, 0, 524288, 0, 0, 458753, 0, 0, 458754, 0, 0, 458755, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle"]
+size = Vector2(20, 50)
 
 [node name="TestMap" type="Node2D"]
 script = ExtResource("7_abcde")
@@ -39,6 +43,20 @@ position = Vector2(320, 364)
 
 [node name="BasicEnemy" parent="." instance=ExtResource("5_abcde")]
 position = Vector2(400, 300)
+
+[node name="ShrinkObstacle" type="StaticBody2D" parent="."]
+position = Vector2(350, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShrinkObstacle"]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_obstacle")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ShrinkObstacle"]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_obstacle")
+
+[node name="ShrinkingHatPickup" parent="." instance=ExtResource("9_pqrst")]
+position = Vector2(100, 150)
 
 [node name="GameUI" parent="." instance=ExtResource("6_fghij")]
 
